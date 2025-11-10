@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Popup GIF — your cooked buddy</title>
+  <style>
+    :root{ --bg:#0b1220; --panel:#ffffff; --text:#0b1220; --overlay: rgba(0,0,0,0.75); }
+    html,body{height:100%;margin:0;font-family:system-ui,Segoe UI,Roboto,Arial;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--panel);}
+    .page { text-align:center; }
+    button { padding:10px 16px;border-radius:10px;border:0;background:#ffd166;color:#0b1220;font-weight:700;cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.35); }
+
+    .overlay{ position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:var(--overlay);z-index:1000; }
+    .overlay.open{display:flex;}
+    .modal{ background:linear-gradient(180deg,#ffffff 0%, #fff8e6 100%); padding:14px;border-radius:14px;max-width:92vw;width:520px;box-shadow:0 20px 60px rgba(0,0,0,0.6);text-align:center; }
+    .modal img{max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto 10px;}
+    .caption{font-weight:800;color:var(--text);font-size:1.35rem;margin-bottom:6px;}
+    .close { display:inline-block;margin-top:8px;padding:8px 12px;border-radius:8px;border:0;background:#ef476f;color:white;cursor:pointer;font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1 style="color: #ffd166; margin-bottom:8px">Popup time!</h1>
+    <button id="showBtn">Show again</button>
+  </div>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="caption">
+    <div class="modal" role="document">
+      <img src="https://c.tenor.com/UiqJF5zl7egAAAAC/tenor.gif" alt="Funny gif">
+      <div class="caption" id="caption">your cooked buddy</div>
+      <button class="close" id="closeBtn">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const showBtn = document.getElementById('showBtn');
+    const closeBtn = document.getElementById('closeBtn');
+
+    // auto-show popup on page load
+    window.addEventListener('load', () => overlay.classList.add('open'));
+
+    // show popup on button click
+    showBtn.addEventListener('click', () => overlay.classList.add('open'));
+
+    // close popup
+    closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', (e) => { if(e.target===overlay) overlay.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if(e.key==='Escape') overlay.classList.remove('open'); });
+  </script>
+</body>
+</html>
